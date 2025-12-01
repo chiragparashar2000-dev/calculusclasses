@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chirag Sir | Maths Tuition Classes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #ffffffee;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #ddd;
+        }
+
+        .nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            font-size: 0.95rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
+            background: #2563eb;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            border: 1px solid #2563eb;
+            color: #2563eb;
+            background: transparent;
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: #2563eb10;
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 1rem 2rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 3vw + 1rem, 2.6rem);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .hero-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+
+        .pill {
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            background: #e5edff;
+            font-size: 0.8rem;
+            color: #1d4ed8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .hero-note {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.75rem;
+        }
+
+        .hero-card {
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .hero-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-card ul {
+            list-style: none;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .hero-card ul li {
+            margin-bottom: 0.4rem;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-bottom: 0.6rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            background: #f9731615;
+            color: #c2410c;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        section h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 0.9rem;
+            padding: 1.25rem;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card ul {
+            list-style: disc;
+            padding-left: 1.1rem;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .card ul li {
+            margin-bottom: 0.3rem;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+        }
+
+        .batches-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: #fff;
+            border-radius: 0.9rem;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+        }
+
+        .batches-table th,
+        .batches-table td {
+            padding: 0.6rem 0.8rem;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .batches-table th {
+            background: #eff3ff;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .batches-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight {
+            color: #16a34a;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .review {
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .review span {
+            display: block;
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.15rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 1.5rem;
+        }
+
+        form {
+            display: grid;
+            gap: 0.7rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.55rem 0.7rem;
+            border-radius: 0.4rem;
+            border: 1px solid #ccc;
+            font-size: 0.9rem;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+            padding: 1.5rem 1rem 1rem;
+        }
+
+        footer a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav">
+        <div class="logo">Chirag <span>Sir</span></div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#batches">Batches</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Sir%2C%20I%20want%20to%20enquire%20about%20Maths%20tuition" class="btn-primary">
+            WhatsApp Now
+        </a>
+    </div>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Strong Maths Foundation for <span>Class 9–12</span> Students</h1>
+        <p>Concept-focused, exam-oriented Maths tuition by an experienced teacher (34+ years of life, many years of teaching). Clear explanations, regular tests, and personal doubt support.</p>
+        <div class="hero-highlights">
+            <div class="pill">Board Exams Focus (CBSE/State)</div>
+            <div class="pill">Small Batches • Individual Attention</div>
+            <div class="pill">Weekly Tests & Analysis</div>
+        </div>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn-primary">Book Free Demo Class</a>
+            <a href="#batches" class="btn-outline">View Batch Timings</a>
+        </div>
+        <p class="hero-note">Limited seats per batch to maintain quality. First come, first served.</p>
+    </div>
+
+    <div class="hero-card">
+        <span class="badge">New Admissions Open</span>
+        <h2>Current Focus Areas</h2>
+        <ul>
+            <li>🚩 Class 10: Board Maths – Full Syllabus</li>
+            <li>🚩 Class 11–12: Core Concepts + PYQ Practice</li>
+            <li>🚩 Special: Weak-in-Maths Students – Foundation Batch</li>
+        </ul>
+        <p style="font-size:0.8rem; color:#666; margin-top:0.8rem;">
+            Location: <strong>[Your Area / City]</strong><br>
+            Mode: Offline & Online (as per batch)
+        </p>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Chirag Sir</h2>
+    <div class="two-col">
+        <div class="card">
+            <h3>Why Study with Me?</h3>
+            <p style="font-size:0.9rem; margin-bottom:0.6rem;">
+                I am a dedicated Maths teacher who left a regular job to focus fully on teaching and building something meaningful. My approach is simple: 
+            </p>
+            <ul>
+                <li>Explain concepts in a way any student can understand.</li>
+                <li>Focus on <strong>exam-relevant problems</strong> and patterns.</li>
+                <li>Continuous revision and practice – not just last-month rush.</li>
+                <li>Honest feedback to both student and parents.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Teaching Style</h3>
+            <ul>
+                <li>Start from basics, then go to higher level.</li>
+                <li>Real-life examples wherever possible.</li>
+                <li>Handwritten notes and doubt-clearing support.</li>
+                <li>Focus on building confidence, not fear of Maths.</li>
+            </ul>
+            <div class="tag-row">
+                <span class="tag">Strict but Supportive</span>
+                <span class="tag">Result-Oriented</span>
+                <span class="tag">Transparent with Parents</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="courses">
+    <h2>Courses Offered</h2>
+    <div class="two-col">
+        <div class="card">
+            <h3>Class 9 & 10 – Board Preparation</h3>
+            <ul>
+                <li>Full NCERT + Important Extra Questions</li>
+                <li>Chapter-wise practice sheets</li>
+                <li>Weekly tests & progress tracking</li>
+                <li>Pre-board & Board special revision</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Class 11 & 12 – Core Maths</h3>
+            <ul>
+                <li>Functions, Trigonometry, Sequences & Series</li>
+                <li>Calculus (Limits, Differentiation, Integration)</li>
+                <li>Vectors, 3D, Probability, etc.</li>
+                <li>PYQ & high-weightage topic coverage</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="batches">
+    <h2>Batch Timings & Fees (Sample)</h2>
+    <p style="font-size:0.85rem; color:#555; margin-bottom:0.7rem;">
+        Edit these time slots and fees as per your actual schedule and pricing.
+    </p>
+    <table class="batches-table">
+        <thead>
+            <tr>
+                <th>Class</th>
+                <th>Batch Type</th>
+                <th>Days</th>
+                <th>Time</th>
+                <th>Mode</th>
+                <th>Monthly Fees</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Class 10</td>
+                <td>Board Maths – Regular</td>
+                <td>Mon, Wed, Fri</td>
+                <td>5:00 pm – 6:30 pm</td>
+                <td>Offline</td>
+                <td>₹XXXX</td>
+            </tr>
+            <tr>
+                <td>Class 10</td>
+                <td>Revision + Test Series</td>
+                <td>Sat, Sun</td>
+                <td>10:00 am – 11:30 am</td>
+                <td>Offline/Online</td>
+                <td>₹XXXX</td>
+            </tr>
+            <tr>
+                <td>Class 11</td>
+                <td>Concept + PYQ</td>
+                <td>Tue, Thu, Sat</td>
+                <td>6:30 pm – 8:00 pm</td>
+                <td>Offline</td>
+                <td>₹XXXX</td>
+            </tr>
+            <tr>
+                <td>Class 12</td>
+                <td>Board + Competitive Basics</td>
+                <td>Mon, Wed, Fri</td>
+                <td>7:00 am – 8:30 am</td>
+                <td>Offline</td>
+                <td>₹XXXX</td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="highlight">Family discount available for siblings. Contact for one-to-one tuition fees.</p>
+</section>
+
+<section id="results">
+    <h2>Results & Feedback</h2>
+    <div class="two-col">
+        <div class="card">
+            <h3>Student Performance (Sample – Replace with real)</h3>
+            <ul>
+                <li>🔹 [Student Name] – Class 10 – 94/100 in Maths</li>
+                <li>🔹 [Student Name] – Class 12 – 92/100 in Maths</li>
+                <li>🔹 [Student Name] – Improved from 45/100 to 78/100</li>
+            </ul>
+            <p style="font-size:0.8rem; color:#666; margin-top:0.7rem;">
+                Add real names, photos, and marks once you have them (with permission).
+            </p>
+        </div>
+        <div class="card">
+            <h3>What Parents Say</h3>
+            <p class="review">
+                “My son used to be scared of Maths. After 6 months with Chirag Sir, he not only passed comfortably but actually enjoys the subject now.”
+                <span>– Parent of Class 10 Student</span>
+            </p>
+            <p class="review">
+                “Very disciplined and clear teaching. Regular feedback and tests helped my daughter stay consistent throughout the year.”
+                <span>– Parent of Class 12 Student</span>
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact & Location</h2>
+    <div class="contact-grid">
+        <div class="card">
+            <h3>Enquiry Form</h3>
+            <p style="font-size:0.85rem; color:#555; margin-bottom:0.6rem;">
+                This form is basic HTML. For full functionality (saving data or email), you’ll need a simple backend or Google Form integration.
+            </p>
+            <form>
+                <input type="text" placeholder="Student Name">
+                <input type="text" placeholder="Class (9 / 10 / 11 / 12)">
+                <input type="tel" placeholder="Parent Mobile Number">
+                <textarea placeholder="Your message / preferred batch time"></textarea>
+                <button type="button" class="btn-primary">Submit (Demo)</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3>Direct Contact</h3>
+            <p style="font-size:0.9rem;">
+                📞 Mobile: <strong>+91-XXXXXXXXXX</strong><br>
+                💬 WhatsApp: <strong>Same as above</strong><br>
+                📍 Address: <strong>[Your full address / Landmark / City]</strong>
+            </p>
+            <div class="hero-buttons" style="margin-top:1rem;">
+                <a href="tel:+91XXXXXXXXXX" class="btn-outline">Call Now</a>
+                <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Sir%2C%20I%20want%20to%20enquire%20about%20Maths%20tuition" class="btn-primary">WhatsApp Enquiry</a>
+            </div>
+            <p style="font-size:0.8rem; color:#666; margin-top:0.9rem;">
+                Coaching hours: <br>
+                Weekdays: 4:00 pm – 9:00 pm<br>
+                Weekends: 9:00 am – 1:00 pm
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © <span id="year"></span> Chirag Sir | Maths Tuition. All rights reserved.
+    <br>
+    <a href="#top">Back to top</a>
+</footer>
+
+<script>
+    // Auto-set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
